@@ -1,14 +1,429 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>AWS CI/CD Demo</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aakash Cloud | AWS CI/CD Demo</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0b1225;
+            color: #e8efff;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: #111b32;
+            border-bottom: 1px solid #283654;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo span {
+            color: #ffad42;
+        }
+
+        .version {
+            background: #133c39;
+            color: #8ef3c3;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: radial-gradient(
+                ellipse at top,
+                #223b6b,
+                #0b1225 75%
+            );
+        }
+
+        .hero .subtitle {
+            color: #9ab8ed;
+            letter-spacing: 3px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.2;
+            margin: 25px 0;
+        }
+
+        .hero h1 span {
+            color: #ffad42;
+        }
+
+        .hero p {
+            color: #b4c1db;
+            max-width: 650px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffad42;
+            color: #172038;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ffc778;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 70px 8%;
+        }
+
+        section h2 {
+            font-size: 30px;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        /* Technology Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: #14203a;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #2b3a57;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #ffad42;
+            box-shadow: 0 10px 30px rgba(255,173,66,0.1);
+        }
+
+        .card .icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #b4c1db;
+            font-size: 15px;
+        }
+
+        /* Pipeline */
+        .pipeline {
+            background: #101a30;
+            text-align: center;
+        }
+
+        .pipeline-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .pipeline-step {
+            background: #1c2c4c;
+            border: 1px solid #3b5079;
+            padding: 18px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .arrow {
+            color: #ffad42;
+            font-size: 25px;
+        }
+
+        .pipeline p {
+            color: #b4c1db;
+            margin-top: 30px;
+        }
+
+        /* Deployment Banner */
+        .deployment {
+            text-align: center;
+        }
+
+        .deployment-box {
+            background: linear-gradient(135deg, #133c39, #14203a);
+            border: 1px solid #286b5c;
+            padding: 35px;
+            border-radius: 15px;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .deployment-box h3 {
+            color: #8ef3c3;
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .deployment-box p {
+            color: #b4c1db;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #111b32;
+            border-top: 1px solid #283654;
+            color: #8e9cba;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .version {
+                font-size: 11px;
+                padding: 6px 10px;
+            }
+
+            .hero {
+                padding: 70px 20px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 50px 5%;
+            }
+
+            .pipeline-flow {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Welcome to AWS CI/CD Demo!</h1>
-    <h2>Deployment Version 1.0</h2>
-    <p>Successfully deployed using AWS CodePipeline.</p>
-    <p>Build: AWS CodeBuild</p>
-    <p>Deployment: AWS CodeDeploy</p>
-    <p>Server: Amazon EC2</p>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            ☁️ Aakash<span>Cloud</span>
+        </div>
+
+        <div class="version">
+            ● Deployment v1.0
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero">
+
+        <div class="subtitle">
+            CLOUD • DEVOPS • AUTOMATION
+        </div>
+
+        <h1>
+            Building the Future<br>
+            with <span>AWS Cloud</span>
+        </h1>
+
+        <p>
+            Hi, I'm Aakash Sanap.
+            Exploring cloud infrastructure, automation,
+            and continuous delivery through hands-on AWS projects.
+        </p>
+
+        <a href="#technologies" class="btn">
+            Explore My AWS Stack ↓
+        </a>
+
+    </div>
+
+    <!-- AWS Technologies -->
+    <section id="technologies">
+
+        <h2>🛠️ My AWS Technology Stack</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">🖥️</div>
+                <h3>Amazon EC2</h3>
+                <p>
+                    Cloud computing service used to host
+                    and run web applications.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📦</div>
+                <h3>Amazon S3</h3>
+                <p>
+                    Object storage service used to store
+                    application deployment artifacts.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">⚙️</div>
+                <h3>AWS CodeBuild</h3>
+                <p>
+                    Automates application builds,
+                    validation, and testing.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🔧</div>
+                <h3>AWS Systems Manager</h3>
+                <p>
+                    Executes deployment commands remotely
+                    on EC2 instances.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🔐</div>
+                <h3>AWS IAM</h3>
+                <p>
+                    Manages secure access and permissions
+                    for AWS resources.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🌐</div>
+                <h3>Apache Web Server</h3>
+                <p>
+                    Hosts and serves the deployed
+                    static website.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CI/CD Pipeline -->
+    <section class="pipeline">
+
+        <h2>🔄 My CI/CD Pipeline</h2>
+
+        <div class="pipeline-flow">
+
+            <div class="pipeline-step">GitHub</div>
+            <div class="arrow">➜</div>
+
+            <div class="pipeline-step">CodeBuild</div>
+            <div class="arrow">➜</div>
+
+            <div class="pipeline-step">Amazon S3</div>
+            <div class="arrow">➜</div>
+
+            <div class="pipeline-step">AWS SSM</div>
+            <div class="arrow">➜</div>
+
+            <div class="pipeline-step">Amazon EC2</div>
+
+        </div>
+
+        <p>
+            Every code push to GitHub automatically triggers
+            the build and deployment process.
+        </p>
+
+    </section>
+
+    <!-- Deployment Status -->
+    <section class="deployment">
+
+        <h2>🚀 Deployment Status</h2>
+
+        <div class="deployment-box">
+
+            <h3>✅ Deployment Version 1.0</h3>
+
+            <p>
+                This website is deployed using AWS CodeBuild,
+                Amazon S3, AWS Systems Manager,
+                and Amazon EC2.
+            </p>
+
+            <p style="margin-top:15px;">
+                CI/CD Automation Demonstration
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 Aakash Sanap |
+        AWS CI/CD Hands-on Project |
+        Version 1.0
+    </footer>
+
 </body>
 </html>
