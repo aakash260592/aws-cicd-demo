@@ -9,13 +9,15 @@ env:
 phases:
   pre_build:
     commands:
-      - echo "Validating application"
+      - echo "Validating website files"
       - test -f index.html
+      - echo "Validation successful"
 
   build:
     commands:
       - echo "Uploading website to S3"
       - aws s3 cp index.html s3://$S3_BUCKET/index.html
+      - echo "Upload completed"
 
   post_build:
     commands:
