@@ -1,27 +1,37 @@
 version: 0.2
 
-phases:
-  install:
-    commands:
-      - echo "Installing dependencies"
+env:
+  variables:
+    AWS_DEFAULT_REGION: "us-east-1"
+    S3_BUCKET: "aakash-cicd-artifacts-2026"
+    EC2_INSTANCE_ID: "i-0995af5c9ef6a0c5f"
 
+phases:
   pre_build:
     commands:
-      - echo "Validating application files"
+      - echo "Validating application"
       - test -f index.html
-      - test -f appspec.yml
 
   build:
     commands:
-      - echo "Building AWS CI/CD demo application"
-      - echo "Build completed successfully"
+      - echo "Uploading website to S3"
+      - aws s3 cp index.html s3://$S3_BUCKET/index.html
 
   post_build:
     commands:
-      - echo "Preparing deployment artifacts"
+      - echo "Deploying website to EC2 using SSM"
+      - |
+        COMMAND_ID=$(aws ssm send-command \
+          --instance-ids "$EC2_INSTANCE_ID" \
+          --document-name "AWS-RunShellScript" \
+          --parameters "commands=[\"aws s3 cp s3://$S3_BUCKET/index.html /var/www/html/index.html\",\"systemctl restart httpd\"]" \
+          --query "Command.CommandId" \
+          --output text)
 
-artifacts:
-  files:
-    - index.html
-    - appspec.yml
-    - scripts/**/*
+        echo "SSM Command ID: $COMMAND_ID"
+
+        aws ssm wait command-executed \
+          --command-id "$COMMAND_ID" \
+          --instance-id "$EC2_INSTANCE_ID"
+
+        echo "Deployment completed successfully"
